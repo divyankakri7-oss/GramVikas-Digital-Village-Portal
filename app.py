@@ -43,17 +43,43 @@ app.config["MAX_CONTENT_LENGTH"] = 15 * 1024 * 1024
 def get_db_connection():
 
     db_password = os.getenv("DB_PASSWORD")
+    db_host = os.getenv("DB_HOST", "127.0.0.1")
+    db_port = int(os.getenv("DB_PORT", "3306"))
+    db_user = os.getenv("DB_USER", "root")
+    db_name = os.getenv("DB_NAME", "gramvikas")
+    db_ssl_ca = os.getenv("DB_SSL_CA")
 
     if not db_password:
         raise RuntimeError("DB_PASSWORD is missing.")
 
-    return mysql.connector.connect(
-        host="127.0.0.1",
-        port=3306,
-        user="root",
-        password=db_password,
-        database="gramvikas"
-    )
+    connection_config = {
+        "host": db_host,
+        "port": db_port,
+        "user": db_user,
+        "password": db_password,
+        "database": db_name,
+        "connection_timeout": 15
+    }
+
+    # SSL configuration for remote database
+    if db_host != "127.0.0.1" and db_host != "localhost":
+
+        if not db_ssl_ca:
+            raise RuntimeError("DB_SSL_CA is missing.")
+
+        if not os.path.isabs(db_ssl_ca):
+            db_ssl_ca = os.path.join(
+                app.root_path,
+                db_ssl_ca
+            )
+
+        connection_config.update({
+            "ssl_ca": db_ssl_ca,
+            "ssl_verify_cert": True,
+            "ssl_verify_identity": True
+        })
+
+    return mysql.connector.connect(**connection_config)
 
 
 # ==================================
@@ -1789,35 +1815,6 @@ def logout():
 # ==================================
 # DATABASE TEST
 # ==================================
-
-@app.route("/test-db")
-def test_db():
-
-    conn = None
-    cursor = None
-
-    try:
-
-        conn = get_db_connection()
-        cursor = conn.cursor()
-
-        cursor.execute("SELECT DATABASE()")
-        result = cursor.fetchone()
-
-        return f"SUCCESS! Connected to database: {result[0]}"
-
-    except Exception as error:
-
-        print("DATABASE ERROR:", repr(error))
-        return f"Connection failed: {error}"
-
-    finally:
-
-        if cursor:
-            cursor.close()
-
-        if conn and conn.is_connected():
-            conn.close()
 
 
 

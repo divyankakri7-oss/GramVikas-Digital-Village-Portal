@@ -1,0 +1,57 @@
+# 1. ABSTRACT
+
+GramVikas is a Digital Village Support and Grievance Management System developed to make village-level services more accessible through digital technology. The main purpose of this project is to provide a common online platform where citizens can register complaints, track their complaint status, access government scheme information, and view important village notices.
+
+The system provides separate dashboards for citizens and administrators. Citizens can register complaints online and monitor their progress using a unique complaint ID. Administrators can manage complaints, update their status, provide remarks, and publish public notices.
+
+GramVikas also includes machine learning-based complaint category prediction and priority detection. It provides government scheme recommendations, a digital help desk chatbot, email notifications, and complaint PDF reports.
+
+The project is developed using Python, Flask, HTML, CSS, JavaScript, MySQL, and Machine Learning libraries. It aims to improve transparency, communication, and digital accessibility in village-level public services.
+
+# 2. INTRODUCTION
+
+## 2.1 Introduction to the Project
+
+Digital technology plays an important role in improving public services and communication. However, many village-level services still depend on traditional methods of communication and complaint management.
+
+GramVikas is designed to provide a digital solution to these challenges. It is a web-based platform that connects citizens and village administrators through an organized online system.
+
+Through this portal, citizens can register complaints, check complaint status, view government scheme information, and access important announcements. Administrators can manage complaints and publish notices through a separate dashboard.
+
+## 2.2 Need for the Project
+
+Traditional complaint management systems may involve paperwork, repeated visits to administrative offices, and delays in communication.
+
+A digital platform can help reduce these difficulties by providing:
+
+- Online complaint registration.
+- Easy complaint tracking.
+- Better communication between citizens and administrators.
+- Digital access to public notices.
+- Information about government schemes.
+- Organized complaint management.
+
+## 2.3 Overview of GramVikas
+
+GramVikas consists of two main user sections:
+
+**Citizen Section:**
+- Registration and Login.
+- Citizen Dashboard.
+- Complaint Registration.
+- Complaint Tracking.
+- Government Scheme Information.
+- AI-Based Recommendations.
+- Digital Help Desk Chatbot.
+- Profile Management.
+
+**Admin Section:**
+- Admin Login.
+- Admin Dashboard.
+- Complaint Management.
+- Complaint Status Updates.
+- Priority and Category Filters.
+- Public Notice Management.
+- Complaint Reports and Analytics.
+
+The system provides a centralized platform for managing village-related information and citizen complaints.
