@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Registration | GramVikas</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="auth-body">
+
+<div class="auth-container">
+
+    <div class="auth-info">
+        <h1>🌿 GramVikas</h1>
+
+        <h2>Join Your Village Development Journey</h2>
+
+        <p>
+            Create your citizen account and connect with digital
+            village services, government schemes, complaint
+            management and development updates.
+        </p>
+
+        <p>
+            Together, let's build a better and stronger village.
+        </p>
+    </div>
+
+    <div class="auth-form">
+
+        <h2>Create Account</h2>
+        <p>Citizen Registration</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="flash-message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('register') }}">
+
+            <label>Full Name</label>
+            <input type="text" name="name"
+                   placeholder="Enter your full name" required>
+
+            <label>Email Address</label>
+            <input type="email" name="email"
+                   placeholder="Enter your email" required>
+
+            <label>Mobile Number</label>
+            <input type="tel" name="mobile"
+                   placeholder="Enter 10 digit mobile number"
+                   pattern="[0-9]{10}" maxlength="10" required>
+
+            <label>Village Name</label>
+            <input type="text" name="village"
+                   placeholder="Enter your village name" required>
+
+            <label>Password</label>
+            <input type="password" name="password"
+                   placeholder="Create password"
+                   minlength="8" required>
+
+            <button type="submit">Create Account</button>
+
+        </form>
+
+        <p class="auth-switch">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Login Here</a>
+        </p>
+
+        <a class="back-home" href="{{ url_for('home') }}">
+            ← Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

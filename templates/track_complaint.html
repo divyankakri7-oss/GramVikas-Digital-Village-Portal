@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Track Complaint | GramVikas</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+<div class="container">
+
+    <h1>Track Your Complaint</h1>
+
+    <p>Enter your complaint ID to check its current status.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="flash-message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <label>Complaint ID</label>
+
+        <input type="text"
+               name="complaint_id"
+               placeholder="Example: GV1234567890"
+               required>
+
+        <button type="submit">Check Status</button>
+
+    </form>
+
+    {% if complaint %}
+
+    <div class="complaint-table-container">
+
+        <h2>Complaint Details</h2>
+
+        <p><strong>ID:</strong> {{ complaint.complaint_id }}</p>
+        <p><strong>Category:</strong> {{ complaint.category }}</p>
+        <p><strong>Subject:</strong> {{ complaint.subject }}</p>
+        <p><strong>Village:</strong> {{ complaint.village }}</p>
+        <p><strong>Status:</strong> {{ complaint.status }}</p>
+        <p><strong>Date:</strong> {{ complaint.created_at }}</p>
+
+    </div>
+
+    {% endif %}
+
+    <br>
+
+    <a href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

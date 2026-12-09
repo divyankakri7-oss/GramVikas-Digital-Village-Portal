@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Scheme Recommendation | GramVikas</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .recommend-container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .recommend-container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .recommend-form {
+            display: grid;
+            gap: 12px;
+        }
+
+        .recommend-form label {
+            font-weight: 600;
+        }
+
+        .recommend-form input,
+        .recommend-form select {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            width: 100%;
+        }
+
+        .recommend-form button {
+            padding: 13px;
+            background: #167a4a;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 12px;
+        }
+
+        .recommend-results {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .recommend-results h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .recommend-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .recommend-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .recommend-card .scheme-icon {
+            font-size: 35px;
+        }
+
+        .recommend-card h3 {
+            margin: 12px 0;
+        }
+
+        .recommend-card a {
+            display: inline-block;
+            margin-top: 12px;
+            color: #167a4a;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>GramVikas</h1>
+    <p>AI-Based Government Scheme Recommendation System</p>
+</header>
+
+<main class="recommend-container">
+
+    <h2>Find Suitable Government Schemes</h2>
+
+    <form class="recommend-form"
+          method="POST"
+          action="{{ url_for('recommend_scheme') }}">
+
+        <label>Age</label>
+        <input type="number" name="age"
+               min="1" max="120" required>
+
+        <label>Occupation</label>
+        <select name="occupation" required>
+            <option value="">Select Occupation</option>
+            <option value="farmer">Farmer</option>
+            <option value="student">Student</option>
+            <option value="woman">Woman</option>
+            <option value="business">Business Owner</option>
+            <option value="worker">Worker</option>
+            <option value="other">Other</option>
+        </select>
+
+        <label>Annual Family Income (₹)</label>
+        <input type="number" name="income"
+               min="0" required>
+
+        <label>State</label>
+<select name="state" required>
+    <option value="">Select Your State</option>
+    <option value="Andhra Pradesh">Andhra Pradesh</option>
+    <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+    <option value="Assam">Assam</option>
+    <option value="Bihar">Bihar</option>
+    <option value="Chhattisgarh">Chhattisgarh</option>
+    <option value="Goa">Goa</option>
+    <option value="Gujarat">Gujarat</option>
+    <option value="Haryana">Haryana</option>
+    <option value="Himachal Pradesh">Himachal Pradesh</option>
+    <option value="Jharkhand">Jharkhand</option>
+    <option value="Karnataka">Karnataka</option>
+    <option value="Kerala">Kerala</option>
+    <option value="Madhya Pradesh">Madhya Pradesh</option>
+    <option value="Maharashtra">Maharashtra</option>
+    <option value="Manipur">Manipur</option>
+    <option value="Meghalaya">Meghalaya</option>
+    <option value="Mizoram">Mizoram</option>
+    <option value="Nagaland">Nagaland</option>
+    <option value="Odisha">Odisha</option>
+    <option value="Punjab">Punjab</option>
+    <option value="Rajasthan">Rajasthan</option>
+    <option value="Sikkim">Sikkim</option>
+    <option value="Tamil Nadu">Tamil Nadu</option>
+    <option value="Telangana">Telangana</option>
+    <option value="Tripura">Tripura</option>
+    <option value="Uttar Pradesh">Uttar Pradesh</option>
+    <option value="Uttarakhand">Uttarakhand</option>
+    <option value="West Bengal">West Bengal</option>
+</select>
+
+        <label>Category</label>
+        <select name="category" required>
+            <option value="">Select Category</option>
+            <option value="general">General</option>
+            <option value="obc">OBC</option>
+            <option value="sc">SC</option>
+            <option value="st">ST</option>
+            <option value="other">Other</option>
+        </select>
+
+        <button type="submit">
+            Find Suitable Schemes
+        </button>
+
+    </form>
+
+</main>
+
+
+{% if searched %}
+
+<section class="recommend-results">
+
+    <h2>Recommended Government Schemes</h2>
+
+    {% if results %}
+
+    <div class="recommend-grid">
+
+        {% for scheme in results %}
+
+        <div class="recommend-card">
+
+            <div class="scheme-icon">
+                {{ scheme.icon }}
+            </div>
+
+            <h3>{{ scheme.name }}</h3>
+
+            <p>{{ scheme.about }}</p>
+
+            <a href="{{ url_for('scheme_detail', scheme_id=scheme.id) }}">
+                View Scheme Details →
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="no-results">
+        <h3>No matching schemes found.</h3>
+        <p>Try checking your information again.</p>
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% endif %}
+
+</body>
+</html>

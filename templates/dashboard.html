@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Citizen Dashboard | GramVikas</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            background: #f4f7f5;
+            color: #263b35;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* NAVBAR */
+
+        .dashboard-navbar {
+            background: #07385e;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            gap: 15px;
+        }
+
+        .dashboard-logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .dashboard-nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .dashboard-navbar a {
+            color: white;
+            margin-left: 12px;
+            font-size: 14px;
+        }
+
+        .logout-btn {
+            background: #e74c3c;
+            padding: 9px 18px;
+            border-radius: 5px;
+        }
+
+        /* LANGUAGE BUTTON */
+
+        .language-toggle {
+            background: #13833d;
+            color: white;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-left: 12px;
+        }
+
+        .language-toggle:hover {
+            background: #0b6530;
+        }
+
+        /* MAIN */
+
+        .dashboard-main {
+            width: 90%;
+            max-width: 1250px;
+            margin: 35px auto;
+        }
+
+        /* WELCOME */
+
+        .welcome-section {
+            background: linear-gradient(120deg, #075b48, #16866b);
+            color: white;
+            padding: 35px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .welcome-section h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .welcome-section p {
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* FLASH MESSAGES */
+
+        .dashboard-messages {
+            background: #e4f5e9;
+            color: #176344;
+            padding: 13px;
+            border-radius: 6px;
+            margin-bottom: 18px;
+        }
+
+        /* STATISTICS */
+
+        .section-heading {
+            font-size: 23px;
+            margin-bottom: 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid #16866b;
+        }
+
+        .stat-card h2 {
+            font-size: 30px;
+            margin-bottom: 8px;
+            color: #075b48;
+        }
+
+        .stat-card p {
+            color: #687a72;
+            font-size: 14px;
+        }
+
+        /* SERVICES */
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 10px;
+            color: #075b48;
+        }
+
+        .service-card p {
+            color: #687a72;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .service-btn {
+            display: inline-block;
+            background: #087454;
+            color: white;
+            padding: 10px 17px;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        .service-btn:hover {
+            background: #064b39;
+        }
+
+        /* COMPLAINT TABLE */
+
+        .complaint-section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 35px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .complaint-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .complaint-table th,
+        .complaint-table td {
+            padding: 14px;
+            border-bottom: 1px solid #e5eae7;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        .complaint-table th {
+            background: #edf5f0;
+            color: #075b48;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .status-pending {
+            background: #fff2d5;
+            color: #a36a00;
+        }
+
+        .status-progress {
+            background: #dceeff;
+            color: #1763a5;
+        }
+
+        .status-resolved {
+            background: #d9f5e3;
+            color: #16743d;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 35px 15px;
+            color: #75847d;
+        }
+
+        .empty-message h3 {
+            margin-bottom: 10px;
+        }
+
+        /* SCHEMES */
+
+        .schemes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .scheme-card {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            border-top: 4px solid #16866b;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        .scheme-card h3 {
+            color: #075b48;
+            margin-bottom: 10px;
+            font-size: 17px;
+        }
+
+        .scheme-card p {
+            color: #687a72;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+
+        .dashboard-footer {
+            background: #07385e;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 50px;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .services-grid,
+            .schemes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media(max-width: 600px) {
+
+            .dashboard-navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .dashboard-nav-links {
+                justify-content: center;
+            }
+
+            .dashboard-navbar a {
+                margin: 5px;
+            }
+
+            .language-toggle {
+                margin: 5px;
+            }
+
+            .stats-grid,
+            .services-grid,
+            .schemes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-section h1 {
+                font-size: 23px;
+            }
+
+            .welcome-section {
+                padding: 25px;
+            }
+
+            .complaint-section {
+                padding: 15px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="dashboard-navbar">
+
+        <div class="dashboard-logo">
+            GramVikas
+        </div>
+
+        <div class="dashboard-nav-links">
+
+            <a href="{{ url_for('dashboard') }}"
+               data-en="Dashboard"
+               data-hi="डैशबोर्ड">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('my_complaints') }}"
+               data-en="My Complaints"
+               data-hi="मेरी शिकायतें">
+                My Complaints
+            </a>
+
+            <a href="{{ url_for('new_complaint') }}"
+               data-en="Register Complaint"
+               data-hi="शिकायत दर्ज करें">
+                Register Complaint
+            </a>
+
+            <a href="{{ url_for('profile') }}"
+               data-en="My Profile"
+               data-hi="मेरी प्रोफाइल">
+                My Profile
+            </a>
+
+            <button type="button"
+                    id="languageToggle"
+                    class="language-toggle">
+                हिंदी
+            </button>
+
+            <a href="{{ url_for('logout') }}"
+               class="logout-btn"
+               data-en="Logout"
+               data-hi="लॉगआउट">
+                Logout
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <main class="dashboard-main">
+
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages() %}
+
+            {% for message in messages %}
+
+                <div class="dashboard-messages">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endwith %}
+
+
+        <!-- WELCOME SECTION -->
+
+        <section class="welcome-section">
+
+            <h1>
+                <span data-en="Welcome,"
+                      data-hi="स्वागत है,">
+                    Welcome,
+                </span>
+
+                {{ name }}!
+            </h1>
+
+            <p
+            data-en="Welcome to the GramVikas Citizen Dashboard. Here you can register village problems, track complaints, view government schemes and stay updated about village development activities."
+
+            data-hi="ग्रामविकास नागरिक डैशबोर्ड में आपका स्वागत है। यहां आप गांव की समस्याएं दर्ज कर सकते हैं, शिकायतों की स्थिति देख सकते हैं, सरकारी योजनाओं की जानकारी प्राप्त कर सकते हैं और गांव के विकास से जुड़े अपडेट देख सकते हैं।">
+
+                Welcome to the GramVikas Citizen Dashboard.
+                Here you can register village problems, track complaints,
+                view government schemes and stay updated about
+                village development activities.
+
+            </p>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <section>
+
+            <h2 class="section-heading"
+                data-en="Complaint Overview"
+                data-hi="शिकायतों का विवरण">
+
+                Complaint Overview
+
+            </h2>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <h2>{{ stats.total or 0 }}</h2>
+
+                    <p data-en="Total Complaints"
+                       data-hi="कुल शिकायतें">
+                        Total Complaints
+                    </p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <h2>{{ stats.pending or 0 }}</h2>
+
+                    <p data-en="Pending Complaints"
+                       data-hi="लंबित शिकायतें">
+                        Pending Complaints
+                    </p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <h2>{{ stats.progress or 0 }}</h2>
+
+                    <p data-en="In Progress"
+                       data-hi="प्रगति पर">
+                        In Progress
+                    </p>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <h2>{{ stats.resolved or 0 }}</h2>
+
+                    <p data-en="Resolved Complaints"
+                       data-hi="हल की गई शिकायतें">
+                        Resolved Complaints
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CITIZEN SERVICES -->
+
+        <section>
+
+            <h2 class="section-heading"
+                data-en="Citizen Services"
+                data-hi="नागरिक सेवाएं">
+
+                Citizen Services
+
+            </h2>
+
+            <div class="services-grid">
+
+
+                <!-- REGISTER COMPLAINT -->
+
+                <div class="service-card">
+
+                    <div class="service-icon">📝</div>
+
+                    <h3 data-en="Register Complaint"
+                        data-hi="शिकायत दर्ज करें">
+                        Register Complaint
+                    </h3>
+
+                    <p
+                    data-en="Report problems related to roads, water supply, electricity, drainage and sanitation."
+
+                    data-hi="सड़क, पानी, बिजली, जल निकासी और स्वच्छता से जुड़ी समस्याओं की रिपोर्ट करें।">
+
+                        Report problems related to roads, water supply,
+                        electricity, drainage and sanitation.
+
+                    </p>
+
+                    <a href="{{ url_for('new_complaint') }}"
+                       class="service-btn"
+                       data-en="Register Now"
+                       data-hi="अभी दर्ज करें">
+
+                        Register Now
+
+                    </a>
+
+                </div>
+
+
+                <!-- MY COMPLAINTS -->
+
+                <div class="service-card">
+
+                    <div class="service-icon">📋</div>
+
+                    <h3 data-en="My Complaints"
+                        data-hi="मेरी शिकायतें">
+                        My Complaints
+                    </h3>
+
+                    <p
+                    data-en="View all your submitted complaints and check their current status."
+
+                    data-hi="अपनी सभी दर्ज की गई शिकायतें और उनकी वर्तमान स्थिति देखें।">
+
+                        View all your submitted complaints and check
+                        their current status.
+
+                    </p>
+
+                    <a href="{{ url_for('my_complaints') }}"
+                       class="service-btn"
+                       data-en="View Complaints"
+                       data-hi="शिकायतें देखें">
+
+                        View Complaints
+
+                    </a>
+
+                </div>
+
+
+                <!-- TRACK COMPLAINT -->
+
+                <div class="service-card">
+
+                    <div class="service-icon">🔍</div>
+
+                    <h3 data-en="Track Complaint"
+                        data-hi="शिकायत ट्रैक करें">
+                        Track Complaint
+                    </h3>
+
+                    <p
+                    data-en="Enter your unique complaint ID and check the latest available complaint status."
+
+                    data-hi="अपनी शिकायत आईडी दर्ज करें और शिकायत की नवीनतम स्थिति देखें।">
+
+                        Enter your unique complaint ID and check
+                        the latest available complaint status.
+
+                    </p>
+
+                    <a href="{{ url_for('track_complaint') }}"
+                       class="service-btn"
+                       data-en="Track Now"
+                       data-hi="अभी ट्रैक करें">
+
+                        Track Now
+
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- RECENT COMPLAINTS -->
+
+        <section class="complaint-section">
+
+            <h2 class="section-heading"
+                data-en="Recent Complaints"
+                data-hi="हाल की शिकायतें">
+
+                Recent Complaints
+
+            </h2>
+
+
+            {% if complaints %}
+
+                <div class="table-responsive">
+
+                    <table class="complaint-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th data-en="Complaint ID"
+                                    data-hi="शिकायत आईडी">
+                                    Complaint ID
+                                </th>
+
+                                <th data-en="Category"
+                                    data-hi="श्रेणी">
+                                    Category
+                                </th>
+
+                                <th data-en="Subject"
+                                    data-hi="विषय">
+                                    Subject
+                                </th>
+
+                                <th data-en="Village"
+                                    data-hi="गांव">
+                                    Village
+                                </th>
+
+                                <th data-en="Status"
+                                    data-hi="स्थिति">
+                                    Status
+                                </th>
+
+                                <th data-en="Date"
+                                    data-hi="तारीख">
+                                    Date
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for item in complaints %}
+
+                                <tr>
+
+                                    <td>
+                                        {{ item.complaint_id }}
+                                    </td>
+
+                                    <td>
+                                        {{ item.category }}
+                                    </td>
+
+                                    <td>
+                                        {{ item.subject }}
+                                    </td>
+
+                                    <td>
+                                        {{ item.village }}
+                                    </td>
+
+                                    <td>
+
+                                        {% if item.status == 'Pending' %}
+
+                                            <span class="status-badge status-pending"
+                                                  data-en="Pending"
+                                                  data-hi="लंबित">
+                                                Pending
+                                            </span>
+
+                                        {% elif item.status == 'In Progress' %}
+
+                                            <span class="status-badge status-progress"
+                                                  data-en="In Progress"
+                                                  data-hi="प्रगति पर">
+                                                In Progress
+                                            </span>
+
+                                        {% elif item.status == 'Resolved' %}
+
+                                            <span class="status-badge status-resolved"
+                                                  data-en="Resolved"
+                                                  data-hi="हल हो गई">
+                                                Resolved
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="status-badge">
+                                                {{ item.status }}
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+                                    <td>
+                                        {{ item.created_at }}
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+            {% else %}
+
+                <div class="empty-message">
+
+                    <h3 data-en="No Complaints Yet"
+                        data-hi="अभी कोई शिकायत नहीं है">
+
+                        No Complaints Yet
+
+                    </h3>
+
+                    <p
+                    data-en="You have not submitted any complaints. Register your first complaint to get started."
+
+                    data-hi="आपने अभी तक कोई शिकायत दर्ज नहीं की है। शुरुआत करने के लिए अपनी पहली शिकायत दर्ज करें।">
+
+                        You have not submitted any complaints.
+                        Register your first complaint to get started.
+
+                    </p>
+
+                    <br>
+
+                    <a href="{{ url_for('new_complaint') }}"
+                       class="service-btn"
+                       data-en="Register Complaint"
+                       data-hi="शिकायत दर्ज करें">
+
+                        Register Complaint
+
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+
+            <br>
+
+            <a href="{{ url_for('my_complaints') }}"
+               class="service-btn"
+               data-en="View All Complaints"
+               data-hi="सभी शिकायतें देखें">
+
+                View All Complaints
+
+            </a>
+
+        </section>
+
+
+        <!-- GOVERNMENT SCHEMES -->
+
+        <section>
+
+            <h2 class="section-heading"
+                data-en="Important Government Schemes"
+                data-hi="महत्वपूर्ण सरकारी योजनाएं">
+
+                Important Government Schemes
+
+            </h2>
+
+
+            <div class="schemes-grid">
+
+
+                <!-- SCHEME 1 -->
+
+                <div class="scheme-card">
+
+                    <h3>PM Awas Yojana - Gramin</h3>
+
+                    <p
+                    data-en="Supports eligible rural households in getting access to permanent housing."
+
+                    data-hi="पात्र ग्रामीण परिवारों को पक्का आवास उपलब्ध कराने में सहायता करती है।">
+
+                        Supports eligible rural households in getting
+                        access to permanent housing.
+
+                    </p>
+
+                </div>
+
+
+                <!-- SCHEME 2 -->
+
+                <div class="scheme-card">
+
+                    <h3>Jal Jeevan Mission</h3>
+
+                    <p
+                    data-en="Focuses on providing safe and adequate drinking water through household tap connections."
+
+                    data-hi="घरों में नल के माध्यम से सुरक्षित और पर्याप्त पेयजल उपलब्ध कराने पर ध्यान देती है।">
+
+                        Focuses on providing safe and adequate
+                        drinking water through household tap connections.
+
+                    </p>
+
+                </div>
+
+
+                <!-- SCHEME 3 -->
+
+                <div class="scheme-card">
+
+                    <h3>PM Gram Sadak Yojana</h3>
+
+                    <p
+                    data-en="Aims to improve rural road connectivity and access to villages."
+
+                    data-hi="ग्रामीण सड़कों और गांवों तक पहुंच को बेहतर बनाने का लक्ष्य रखती है।">
+
+                        Aims to improve rural road connectivity
+                        and access to villages.
+
+                    </p>
+
+                </div>
+
+
+                <!-- SCHEME 4 -->
+
+                <div class="scheme-card">
+
+                    <h3>Swachh Bharat Mission - Gramin</h3>
+
+                    <p
+                    data-en="Promotes sanitation, cleanliness and improved waste management in rural areas."
+
+                    data-hi="ग्रामीण क्षेत्रों में स्वच्छता, साफ-सफाई और बेहतर कचरा प्रबंधन को बढ़ावा देती है।">
+
+                        Promotes sanitation, cleanliness and
+                        improved waste management in rural areas.
+
+                    </p>
+
+                </div>
+
+
+                <!-- SCHEME 5 -->
+
+                <div class="scheme-card">
+
+                    <h3>PM Kisan Samman Nidhi</h3>
+
+                    <p
+                    data-en="Provides eligible farmer families with financial assistance under the scheme."
+
+                    data-hi="इस योजना के तहत पात्र किसान परिवारों को आर्थिक सहायता प्रदान करती है।">
+
+                        Provides eligible farmer families with
+                        financial assistance under the scheme.
+
+                    </p>
+
+                </div>
+
+
+                <!-- SCHEME 6 -->
+
+                <div class="scheme-card">
+
+                    <h3>Ayushman Bharat PM-JAY</h3>
+
+                    <p
+                    data-en="Provides eligible families with health coverage for specified hospital treatment."
+
+                    data-hi="पात्र परिवारों को निर्धारित अस्पताल उपचार के लिए स्वास्थ्य कवरेज प्रदान करती है।">
+
+                        Provides eligible families with health
+                        coverage for specified hospital treatment.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="dashboard-footer">
+
+        <p
+        data-en="© 2026 GramVikas | Village Development and Citizen Support System"
+
+        data-hi="© 2026 ग्रामविकास | ग्रामीण विकास और नागरिक सहायता प्रणाली">
+
+            © 2026 GramVikas | Village Development and Citizen Support System
+
+        </p>
+
+        <p
+        data-en="A Student Project Prototype"
+        data-hi="एक छात्र परियोजना प्रोटोटाइप">
+
+            A Student Project Prototype
+
+        </p>
+
+    </footer>
+
+
+    <!-- LANGUAGE TOGGLE SCRIPT -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const languageToggle =
+                document.getElementById("languageToggle");
+
+            let currentLanguage =
+                localStorage.getItem("gramvikasLanguage") || "en";
+
+
+            function changeLanguage(language) {
+
+                currentLanguage = language;
+
+                document.documentElement.lang =
+                    language === "hi" ? "hi" : "en";
+
+
+                document.querySelectorAll("[data-en][data-hi]")
+                    .forEach(function (element) {
+
+                        element.textContent =
+                            element.getAttribute(
+                                language === "hi"
+                                    ? "data-hi"
+                                    : "data-en"
+                            );
+
+                    });
+
+
+                languageToggle.textContent =
+                    language === "hi" ? "English" : "हिंदी";
+
+
+                localStorage.setItem(
+                    "gramvikasLanguage",
+                    language
+                );
+
+            }
+
+
+            languageToggle.addEventListener("click", function () {
+
+                changeLanguage(
+                    currentLanguage === "en" ? "hi" : "en"
+                );
+
+            });
+
+
+            changeLanguage(currentLanguage);
+
+        });
+
+    </script>
+
+
+</body>
+
+</html>

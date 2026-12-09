@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ scheme.name }} | GramVikas</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="scheme-detail-page">
+
+    <!-- HEADER -->
+    <header class="scheme-detail-header">
+
+        <a href="{{ url_for('home') }}" class="scheme-brand">
+            🌿 GramVikas
+        </a>
+
+        <a href="{{ url_for('home') }}#schemes"
+           class="back-home-btn">
+            ← Back to Schemes
+        </a>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="scheme-detail-hero">
+
+        <div class="scheme-detail-icon">
+            {{ scheme.icon }}
+        </div>
+
+        <span class="scheme-detail-category">
+            {{ scheme.category }}
+        </span>
+
+        <h1>{{ scheme.name }}</h1>
+
+        <h2>{{ scheme.hindi }}</h2>
+
+        <p>
+            Government Scheme Information
+            <br>
+            सरकारी योजना की संपूर्ण जानकारी
+        </p>
+
+    </section>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="scheme-detail-container">
+
+    <h2 style="color: green; text-align: center;">
+        TOTAL SCHEME DETAILS LOADED
+    </h2>
+
+    <p style="text-align: center;">
+        About: {{ scheme.about_en|length }} characters |
+        Benefits: {{ scheme.benefits_en|length }} items |
+        Documents: {{ scheme.documents_en|length }} items
+    </p>
+
+        <!-- ABOUT -->
+        <section class="scheme-info-box">
+
+            <h2>📖 About the Scheme | योजना के बारे में</h2>
+
+            <div class="language-block">
+                <h3>English</h3>
+                <p>{{ scheme.about_en }}</p>
+            </div>
+
+            <div class="language-block hindi-block">
+                <h3>हिंदी</h3>
+                <p>{{ scheme.about_hi }}</p>
+            </div>
+
+        </section>
+
+
+        <!-- BENEFITS -->
+        <section class="scheme-info-box">
+
+            <h2>🎯 Benefits | योजना के लाभ</h2>
+
+            <div class="language-block">
+
+                <h3>English</h3>
+
+                <ul>
+                    {% for benefit in scheme.benefits_en %}
+                    <li>{{ benefit }}</li>
+                    {% endfor %}
+                </ul>
+
+            </div>
+
+            <div class="language-block hindi-block">
+
+                <h3>हिंदी</h3>
+
+                <ul>
+                    {% for benefit in scheme.benefits_hi %}
+                    <li>{{ benefit }}</li>
+                    {% endfor %}
+                </ul>
+
+            </div>
+
+        </section>
+
+
+        <!-- ELIGIBILITY -->
+        <section class="scheme-info-box">
+
+            <h2>👥 Eligibility | पात्रता</h2>
+
+            <div class="language-block">
+                <h3>English</h3>
+                <p>{{ scheme.eligibility_en }}</p>
+            </div>
+
+            <div class="language-block hindi-block">
+                <h3>हिंदी</h3>
+                <p>{{ scheme.eligibility_hi }}</p>
+            </div>
+
+        </section>
+
+
+        <!-- DOCUMENTS -->
+        <section class="scheme-info-box">
+
+            <h2>📄 Required Documents | आवश्यक दस्तावेज</h2>
+
+            <div class="language-block">
+
+                <h3>English</h3>
+
+                <ul>
+                    {% for document in scheme.documents_en %}
+                    <li>{{ document }}</li>
+                    {% endfor %}
+                </ul>
+
+            </div>
+
+            <div class="language-block hindi-block">
+
+                <h3>हिंदी</h3>
+
+                <ul>
+                    {% for document in scheme.documents_hi %}
+                    <li>{{ document }}</li>
+                    {% endfor %}
+                </ul>
+
+            </div>
+
+        </section>
+
+
+        <!-- APPLICATION PROCESS -->
+        <section class="scheme-info-box">
+
+            <h2>📝 How to Apply | आवेदन कैसे करें</h2>
+
+            <div class="language-block">
+                <h3>English</h3>
+                <p>{{ scheme.apply_en }}</p>
+            </div>
+
+            <div class="language-block hindi-block">
+                <h3>हिंदी</h3>
+                <p>{{ scheme.apply_hi }}</p>
+            </div>
+
+        </section>
+
+
+        <!-- OFFICIAL WEBSITE -->
+        <section class="scheme-official-box">
+
+            <h2>🌐 Official Government Website</h2>
+
+            <p>
+                For the latest guidelines, eligibility and application
+                information, visit the official government portal.
+            </p>
+
+            <p>
+                नवीनतम दिशा-निर्देश, पात्रता और आवेदन की जानकारी के लिए
+                आधिकारिक सरकारी पोर्टल देखें।
+            </p>
+
+            <a href="{{ scheme.website }}"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="scheme-official-btn">
+
+                Visit Official Website →
+
+            </a>
+
+        </section>
+
+
+        <!-- BOTTOM BACK BUTTON -->
+        <div class="scheme-bottom-back">
+
+            <a href="{{ url_for('home') }}#schemes">
+                ← Back to All Government Schemes
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="scheme-detail-footer">
+
+        <p>
+            © 2026 GramVikas |
+            Village Development & Citizen Services
+        </p>
+
+    </footer>
+
+</body>
+</html>

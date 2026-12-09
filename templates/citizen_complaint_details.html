@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Complaint Details | GramVikas</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6f5;
+            color: #263b35;
+        }
+
+        .details-container {
+            width: 90%;
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        }
+
+        .details-container h1 {
+            color: #075b48;
+            margin-bottom: 25px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .detail-box {
+            background: #f3f8f5;
+            padding: 16px;
+            border-radius: 7px;
+        }
+
+        .detail-box strong {
+            display: block;
+            color: #087454;
+            margin-bottom: 8px;
+        }
+
+        .description,
+        .remarks {
+            margin-top: 22px;
+            padding: 20px;
+            border-radius: 8px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .description {
+            background: #f3f8f5;
+        }
+
+        .remarks {
+            background: #e4f5e9;
+            border-left: 5px solid #087454;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            background: #07385e;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        @media(max-width: 600px) {
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .details-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="details-container">
+
+    <h1>Complaint Details</h1>
+
+    <div class="details-grid">
+
+        <div class="detail-box">
+            <strong>Complaint ID</strong>
+            {{ complaint.complaint_id }}
+        </div>
+
+        <div class="detail-box">
+            <strong>Category</strong>
+            {{ complaint.category }}
+        </div>
+
+        <div class="detail-box">
+            <strong>Subject</strong>
+            {{ complaint.subject }}
+        </div>
+
+        <div class="detail-box">
+            <strong>Village</strong>
+            {{ complaint.village }}
+        </div>
+
+        <div class="detail-box">
+            <strong>Status</strong>
+            {{ complaint.status }}
+        </div>
+
+        <div class="detail-box">
+            <strong>Submitted Date</strong>
+            {{ complaint.created_at }}
+        </div>
+
+    </div>
+
+    <div class="description">
+        <strong>Complaint Description</strong>
+        <p>{{ complaint.description }}</p>
+    </div>
+
+    <div class="remarks">
+        <strong>Admin Remarks</strong>
+
+        {% if complaint.admin_remarks %}
+            <p>{{ complaint.admin_remarks }}</p>
+        {% else %}
+            <p>No remarks available yet.</p>
+        {% endif %}
+    </div>
+
+    <a href="{{ url_for('my_complaints') }}" class="back-btn">
+        ← Back to My Complaints
+    </a>
+
+</div>
+
+</body>
+</html>

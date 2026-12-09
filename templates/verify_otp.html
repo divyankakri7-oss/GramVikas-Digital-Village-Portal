@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Verify OTP | GramVikas</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="auth-body">
+
+    <div class="auth-container">
+
+        <div class="auth-info">
+
+            <h1>🌿 GramVikas</h1>
+
+            <h2>Email Verification</h2>
+
+            <p>
+                We have sent a verification OTP to your
+                registered email address.
+            </p>
+
+            <p>
+                Your OTP is valid for 5 minutes.
+            </p>
+
+        </div>
+
+        <div class="auth-form">
+
+            <h2>Verify OTP</h2>
+
+            <p>Enter the 6-digit OTP received in your email.</p>
+
+            {% with messages = get_flashed_messages() %}
+                {% for message in messages %}
+                    <div class="flash-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST"
+                  action="{{ url_for('verify_otp') }}">
+
+                <label>Enter OTP</label>
+
+                <input
+                    type="text"
+                    name="otp"
+                    placeholder="Enter 6-digit OTP"
+                    maxlength="6"
+                    pattern="[0-9]{6}"
+                    inputmode="numeric"
+                    required
+                >
+
+                <button type="submit">
+                    Verify OTP
+                </button>
+
+            </form>
+
+            <p class="auth-switch">
+                <a href="{{ url_for('forgot_password') }}">
+                    Request New OTP
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

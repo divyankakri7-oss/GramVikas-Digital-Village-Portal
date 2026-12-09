@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | GramVikas</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef4f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .admin-box {
+            background: white;
+            width: 380px;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.12);
+        }
+
+        .admin-box h2 {
+            text-align: center;
+            color: #07385e;
+            margin-bottom: 10px;
+        }
+
+        .admin-box p {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .admin-box label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+        }
+
+        .admin-box input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        .admin-box button {
+            width: 100%;
+            margin-top: 22px;
+            padding: 13px;
+            background: #087454;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .admin-box button:hover {
+            background: #064b39;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #07385e;
+            text-decoration: none;
+        }
+
+        .message {
+            text-align: center;
+            color: #b42318;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="admin-box">
+
+        <h2>GramVikas Admin</h2>
+
+        <p>Authorized Administration Portal</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <label>Admin Email</label>
+
+            <input type="email"
+                   name="email"
+                   placeholder="Enter admin email"
+                   required>
+
+            <label>Password</label>
+
+            <input type="password"
+                   name="password"
+                   placeholder="Enter password"
+                   required>
+
+            <button type="submit">Admin Login</button>
+
+        </form>
+
+        <a href="{{ url_for('login') }}" class="back-link">
+            ← Back to Citizen Login
+        </a>
+
+    </div>
+
+</body>
+</html>

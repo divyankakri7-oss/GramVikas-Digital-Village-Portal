@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register Complaint | GramVikas</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .upload-section {
+            margin-top: 22px;
+            padding: 20px;
+            background: #f3f8f5;
+            border: 1px solid #d7e8df;
+            border-radius: 10px;
+        }
+
+        .upload-section h3 {
+            color: #075b48;
+            margin-bottom: 8px;
+        }
+
+        .upload-section p {
+            font-size: 13px;
+            color: #60736a;
+            margin-bottom: 12px;
+        }
+
+        .upload-field {
+            margin-bottom: 18px;
+        }
+
+        .upload-field label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .upload-field input {
+            width: 100%;
+            padding: 12px;
+            background: white;
+            border: 1px solid #cbdad2;
+            border-radius: 6px;
+        }
+
+        .file-note {
+            font-size: 12px;
+            color: #687b71;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body class="dashboard-body">
+
+<div class="container">
+
+    <h1>Register a Complaint</h1>
+
+    <p>Tell us about the problem in your village.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="flash-message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- IMPORTANT: enctype added for file uploads -->
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label>Complaint Category</label>
+
+        <select name="category" id="category" required>
+            <option value="">Select Category</option>
+            <option>Road Problem</option>
+            <option>Water Supply</option>
+            <option>Electricity</option>
+            <option>Drainage</option>
+            <option>Sanitation</option>
+            <option>Street Light</option>
+            <option>Other</option>
+        </select>
+
+
+        <label>Complaint Subject</label>
+
+        <input
+            type="text"
+            name="subject"
+            placeholder="Enter complaint subject"
+            maxlength="200"
+            required
+        >
+
+
+        <label>Complaint Description</label>
+
+        <textarea
+            name="description"
+            id="description"
+            placeholder="Describe your village problem..."
+            required
+        ></textarea>
+
+
+        <button type="button" id="aiButton" onclick="predictCategory()">
+            Suggest Category using AI
+        </button>
+
+        <p id="aiMessage" style="margin-top:10px;"></p>
+
+
+        <label>Village Name</label>
+
+        <input
+            type="text"
+            name="village"
+            placeholder="Enter village name"
+            required
+        >
+
+
+        <!-- DOCUMENT UPLOAD SECTION -->
+
+        <div class="upload-section">
+
+            <h3>Upload Supporting Documents</h3>
+
+            <p>
+                You can attach photographs and supporting documents
+                related to your complaint.
+            </p>
+
+
+            <!-- COMPLAINT PHOTO -->
+
+            <div class="upload-field">
+
+                <label>1. Complaint Photo</label>
+
+                <input
+                    type="file"
+                    name="complaint_photo"
+                    accept=".jpg,.jpeg,.png"
+                >
+
+                <p class="file-note">
+                    Accepted formats: JPG, JPEG, PNG
+                </p>
+
+            </div>
+
+
+            <!-- AADHAAR DOCUMENT -->
+
+            <div class="upload-field">
+
+                <label>2. Aadhaar Card Document</label>
+
+                <input
+                    type="file"
+                    name="aadhaar_document"
+                    accept=".pdf,.jpg,.jpeg,.png"
+                >
+
+                <p class="file-note">
+                    Accepted formats: PDF, JPG, JPEG, PNG
+                </p>
+
+            </div>
+
+
+            <!-- RESIDENCE CERTIFICATE -->
+
+            <div class="upload-field">
+
+                <label>3. Residence Certificate</label>
+
+                <input
+                    type="file"
+                    name="residence_certificate"
+                    accept=".pdf,.jpg,.jpeg,.png"
+                >
+
+                <p class="file-note">
+                    Accepted formats: PDF, JPG, JPEG, PNG
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <button type="submit">Submit Complaint</button>
+
+    </form>
+
+    <br>
+
+    <a href="{{ url_for('dashboard') }}">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+
+<script>
+
+async function predictCategory() {
+
+    const description = document.getElementById("description").value.trim();
+
+    const category = document.getElementById("category");
+    const aiMessage = document.getElementById("aiMessage");
+    const aiButton = document.getElementById("aiButton");
+
+    if (description.length < 5) {
+        aiMessage.textContent =
+            "Please enter a complaint description first.";
+        return;
+    }
+
+    aiButton.disabled = true;
+    aiButton.textContent = "Analyzing Complaint...";
+
+    aiMessage.textContent =
+        "AI is analyzing your complaint...";
+
+    try {
+
+        const response = await fetch("/predict-category", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                description: description
+            })
+
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+
+            category.value = data.category;
+
+            aiMessage.textContent =
+                "AI Suggested Category: " + data.category +
+                ". You can change it if needed.";
+
+        } else {
+
+            aiMessage.textContent = data.message;
+
+        }
+
+    } catch (error) {
+
+        aiMessage.textContent =
+            "Unable to connect to AI service.";
+
+    }
+
+    aiButton.disabled = false;
+    aiButton.textContent =
+        "Suggest Category using AI";
+
+}
+
+</script>
+
+</body>
+</html>

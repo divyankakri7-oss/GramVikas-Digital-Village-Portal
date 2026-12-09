@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Complaint Details | GramVikas</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6f5;
+            color: #263b35;
+        }
+
+        .navbar {
+            background: #07385e;
+            color: white;
+            padding: 20px 5%;
+        }
+
+        .navbar h2 {
+            font-size: 24px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 950px;
+            margin: 40px auto;
+        }
+
+        .details-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        .heading {
+            border-bottom: 2px solid #e5eae7;
+            padding-bottom: 18px;
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            color: #075b48;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #687a72;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .detail-item {
+            padding: 15px;
+            background: #f5f8f6;
+            border-radius: 7px;
+        }
+
+        .detail-item label {
+            display: block;
+            color: #687a72;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .detail-item p {
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .description {
+            line-height: 1.7;
+            font-weight: normal !important;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 20px;
+            background: #e4f5e9;
+            color: #176344;
+        }
+
+        /* DOCUMENT SECTION */
+
+        .documents-section {
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 2px solid #e5eae7;
+        }
+
+        .documents-section h2 {
+            color: #075b48;
+            margin-bottom: 8px;
+        }
+
+        .documents-info {
+            color: #687a72;
+            font-size: 14px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .documents-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .document-card {
+            background: #f5f8f6;
+            padding: 20px 15px;
+            border-radius: 9px;
+            border: 1px solid #e3ebe6;
+        }
+
+        .document-card h3 {
+            font-size: 15px;
+            margin-bottom: 12px;
+            color: #263b35;
+        }
+
+        .document-card p {
+            font-size: 13px;
+            color: #687a72;
+            margin-bottom: 15px;
+        }
+
+        .document-btn {
+            display: inline-block;
+            background: #075b48;
+            color: white;
+            padding: 9px 14px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        .document-btn:hover {
+            background: #064333;
+        }
+
+        .not-uploaded {
+            color: #a05b26 !important;
+            font-weight: 600;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 22px;
+            background: #07385e;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .back-btn:hover {
+            background: #052944;
+        }
+
+        .footer {
+            background: #07385e;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        @media(max-width: 700px) {
+
+            .documents-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media(max-width: 600px) {
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .details-card {
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>GramVikas Admin</h2>
+    </nav>
+
+    <main class="container">
+
+        <section class="details-card">
+
+            <div class="heading">
+
+                <h1>Complaint Details</h1>
+
+                <p>
+                    Complete information submitted by the citizen.
+                </p>
+
+            </div>
+
+            <!-- COMPLAINT INFORMATION -->
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <label>Complaint ID</label>
+                    <p>{{ complaint.complaint_id }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Complaint Category</label>
+                    <p>{{ complaint.category }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Citizen Name</label>
+                    <p>{{ complaint.citizen_name }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Mobile Number</label>
+                    <p>{{ complaint.citizen_mobile }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Email Address</label>
+                    <p>{{ complaint.citizen_email }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Village</label>
+                    <p>{{ complaint.village }}</p>
+                </div>
+
+                <div class="detail-item full-width">
+                    <label>Complaint Subject</label>
+                    <p>{{ complaint.subject }}</p>
+                </div>
+
+                <div class="detail-item full-width">
+                    <label>Full Complaint Description</label>
+                    <p class="description">{{ complaint.description }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Current Status</label>
+                    <p class="status">{{ complaint.status }}</p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Submission Date</label>
+                    <p>{{ complaint.created_at }}</p>
+                </div>
+
+            </div>
+
+
+            <!-- UPLOADED DOCUMENTS -->
+
+            <section class="documents-section">
+
+                <h2>Uploaded Documents</h2>
+
+                <p class="documents-info">
+                    Documents submitted by the citizen with this complaint.
+                    Only authorized administrators can access these files.
+                </p>
+
+                <div class="documents-grid">
+
+                    <!-- COMPLAINT PHOTO -->
+
+                    <div class="document-card">
+
+                        <h3>📷 Complaint Photo</h3>
+
+                        {% if complaint.complaint_photo %}
+
+                            <p>Photo uploaded successfully.</p>
+
+                            <a
+                                href="{{ url_for('view_complaint_file', complaint_id=complaint.id, document_type='photo') }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="document-btn">
+                                View Photo
+                            </a>
+
+                        {% else %}
+
+                            <p class="not-uploaded">
+                                No photo uploaded.
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- AADHAAR DOCUMENT -->
+
+                    <div class="document-card">
+
+                        <h3>📄 Aadhaar Document</h3>
+
+                        {% if complaint.aadhaar_document %}
+
+                            <p>Document uploaded successfully.</p>
+
+                            <a
+                                href="{{ url_for('view_complaint_file', complaint_id=complaint.id, document_type='aadhaar') }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="document-btn">
+                                View Document
+                            </a>
+
+                        {% else %}
+
+                            <p class="not-uploaded">
+                                No document uploaded.
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- RESIDENCE CERTIFICATE -->
+
+                    <div class="document-card">
+
+                        <h3>📄 Residence Certificate</h3>
+
+                        {% if complaint.residence_certificate %}
+
+                            <p>Certificate uploaded successfully.</p>
+
+                            <a
+                                href="{{ url_for('view_complaint_file', complaint_id=complaint.id, document_type='residence') }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="document-btn">
+                                View Certificate
+                            </a>
+
+                        {% else %}
+
+                            <p class="not-uploaded">
+                                No certificate uploaded.
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <a href="{{ url_for('admin_dashboard') }}"
+               class="back-btn">
+                ← Back to Dashboard
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        © 2026 GramVikas | Admin Management System
+    </footer>
+
+</body>
+
+</html>

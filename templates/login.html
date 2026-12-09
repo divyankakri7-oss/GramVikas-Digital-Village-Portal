@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Citizen Login | GramVikas</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .admin-login-section {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+        }
+
+        .admin-login-section p {
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .admin-login-button {
+            display: inline-block;
+            background: #07385e;
+            color: white !important;
+            padding: 12px 22px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .admin-login-button:hover {
+            background: #052944;
+        }
+
+        .forgot-password {
+            display: block;
+            text-align: right;
+            margin-top: -5px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .forgot-password a {
+            color: #075b48;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body class="auth-body">
+
+<div class="auth-container">
+
+    <div class="auth-info">
+
+        <h1>🌿 GramVikas</h1>
+
+        <h2>Welcome Back!</h2>
+
+        <p>
+            Your village, your voice, your development.
+            Login to access GramVikas citizen services.
+        </p>
+
+        <p>
+            Register complaints, track their status,
+            explore government schemes and stay updated
+            with village development activities.
+        </p>
+
+    </div>
+
+    <div class="auth-form">
+
+        <h2>Citizen Login</h2>
+
+        <p>Login to your GramVikas account</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="flash-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('login') }}">
+
+            <label>Email Address</label>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter your registered email"
+                required
+            >
+
+            <label>Password</label>
+
+<div class="password-wrapper">
+
+    <input
+        type="password"
+        id="loginPassword"
+        name="password"
+        placeholder="Enter your password"
+        required
+    >
+
+    <span
+        class="eye-icon"
+        onclick="toggleLoginPassword()"
+        id="eyeIcon">
+        👁
+    </span>
+
+</div>
+            
+
+            <div class="forgot-password">
+                <a href="/forgot-password">
+                    Forgot Password?
+                </a>
+            </div>
+
+            <button type="submit">
+                Login to Account
+            </button>
+
+        </form>
+
+        <p class="auth-switch">
+            Don't have an account?
+
+            <a href="{{ url_for('register') }}">
+                Register Here
+            </a>
+        </p>
+
+        <div class="admin-login-section">
+
+            <p>Are you an Administrator?</p>
+
+            <a href="{{ url_for('admin_login') }}"
+               class="admin-login-button">
+
+                🔐 Only for Admin – Admin Login
+
+            </a>
+
+        </div>
+
+        <a class="back-home" href="{{ url_for('home') }}">
+            ← Back to Home
+        </a>
+
+    </div>
+
+</div>
+<script>
+function toggleLoginPassword() {
+
+    const password = document.getElementById("loginPassword");
+    const eye = document.getElementById("eyeIcon");
+
+    if (password.type === "password") {
+        password.type = "text";
+        eye.innerHTML = "🙈";
+    } else {
+        password.type = "password";
+        eye.innerHTML = "👁";
+    }
+
+}
+</script>
+</body>
+</html>

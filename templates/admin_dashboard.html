@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | GramVikas</title>
+    <script src="{{ url_for('static', filename='chart.umd.min.js') }}"></script>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6f5;
+            color: #263b35;
+        }
+
+        .navbar {
+            background: #07385e;
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            font-size: 24px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1400px;
+            margin: 35px auto;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #075b48, #16866b);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            margin-bottom: 10px;
+        }
+
+        /* STATISTICS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+
+        .card {
+            background: white;
+            padding: 23px;
+            border-radius: 9px;
+            border-left: 5px solid #16866b;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .card h2 {
+            font-size: 28px;
+            color: #087454;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: #687a72;
+            font-size: 14px;
+        }
+       /* CHARTS SECTION */
+
+.charts-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin: 30px 0;
+}
+
+.chart-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    height: 350px;
+}
+
+.chart-card h3 {
+    margin-bottom: 20px;
+    color: #075b48;
+}
+
+.chart-card canvas {
+    max-height: 270px;
+}
+
+@media(max-width: 700px) {
+    .charts-container {
+        grid-template-columns: 1fr;
+    }
+}
+        /* TABLE SECTION */
+
+        .table-section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .table-section h2 {
+            margin-bottom: 20px;
+        }
+
+        /* FILTER FORM */
+
+        .filter-form {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr 1fr auto auto;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .filter-form input,
+        .filter-form select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd5d0;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .filter-btn,
+        .reset-btn {
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            border: none;
+        }
+
+        .filter-btn {
+            background: #087454;
+            color: white;
+        }
+
+        .reset-btn {
+            background: #07385e;
+            color: white;
+        }
+
+        .filter-btn:hover {
+            background: #064b39;
+        }
+
+        .reset-btn:hover {
+            background: #052944;
+        }
+
+        .result-info {
+            margin-bottom: 18px;
+            color: #687a72;
+            font-size: 14px;
+        }
+
+        /* TABLE */
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1100px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e5eae7;
+            font-size: 13px;
+        }
+
+        th {
+            background: #edf5f0;
+            color: #075b48;
+        }
+
+        td select {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        /* UPDATE BUTTON */
+
+        .update-btn {
+            padding: 9px 12px;
+            background: #087454;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .update-btn:hover {
+            background: #064b39;
+        }
+
+        /* VIEW BUTTON */
+
+        .view-btn {
+            display: inline-block;
+            background: #07385e;
+            color: white;
+            padding: 9px 13px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .view-btn:hover {
+            background: #052944;
+        }
+
+        /* AI PRIORITY BADGES */
+
+        .priority-badge {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .priority-high {
+            background: #ffe0e0;
+            color: #c62828;
+        }
+
+        .priority-medium {
+            background: #fff0cc;
+            color: #a56600;
+        }
+
+        .priority-low {
+            background: #dcf5e5;
+            color: #187344;
+        }
+
+        .priority-na {
+            background: #eeeeee;
+            color: #666666;
+        }
+
+        /* MESSAGES */
+
+        .message {
+            background: #e4f5e9;
+            color: #176344;
+            padding: 13px;
+            border-radius: 5px;
+            margin-bottom: 18px;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            background: #07385e;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media(max-width: 1100px) {
+
+            .stats {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .filter-form {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+
+        }
+
+        @media(max-width: 700px) {
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .filter-form {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media(max-width: 450px) {
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                width: 95%;
+            }
+
+            .table-section {
+                padding: 15px;
+            }
+
+        }
+        /* =================================
+   ADMIN DASHBOARD MOBILE IMPROVEMENTS
+================================= */
+
+/* TABLET */
+@media (max-width: 1000px) {
+    .stats {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .filter-form {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .navbar {
+        padding: 18px 3%;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 18px;
+    }
+
+    .navbar h2 {
+        font-size: 21px;
+    }
+
+    .navbar a {
+        margin: 0 10px 0 0;
+        font-size: 13px;
+    }
+
+    .container {
+        width: 95%;
+        margin: 20px auto;
+    }
+
+    .welcome {
+        padding: 22px;
+    }
+
+    .welcome h1 {
+        font-size: 22px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .card h2 {
+        font-size: 23px;
+    }
+
+    .charts-container {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .chart-card {
+        padding: 15px;
+        height: 300px;
+    }
+
+    .filter-form {
+        grid-template-columns: 1fr;
+    }
+
+    .table-section {
+        padding: 15px;
+    }
+
+    .table-section h2 {
+        font-size: 20px;
+    }
+
+    .filter-btn,
+    .reset-btn {
+        width: 100%;
+    }
+
+    .footer {
+        font-size: 13px;
+    }
+}
+
+/* VERY SMALL MOBILE */
+@media (max-width: 380px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <h2>GramVikas Admin</h2>
+
+    <div>
+
+        <a href="{{ url_for('admin_notices') }}">
+            📢 Notice Management
+        </a>
+
+        <a href="{{ url_for('dashboard') }}">
+            Citizen View
+        </a>
+
+        <a href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+    <main class="container">
+
+        <!-- WELCOME -->
+
+        <section class="welcome">
+
+            <h1>Admin Dashboard</h1>
+
+            <p>
+                Manage village complaints, monitor development issues
+                and update complaint status.
+            </p>
+
+        </section>
+
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages() %}
+
+            {% for message in messages %}
+
+                <div class="message">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endwith %}
+
+
+        <!-- STATISTICS -->
+
+        <h2 style="margin-bottom:20px;">System Overview</h2>
+
+        <section class="stats">
+
+            <div class="card">
+                <h2>{{ stats.total or 0 }}</h2>
+                <p>Total Complaints</p>
+            </div>
+
+            <div class="card">
+                <h2>{{ stats.pending or 0 }}</h2>
+                <p>Pending</p>
+            </div>
+
+            <div class="card">
+                <h2>{{ stats.progress or 0 }}</h2>
+                <p>In Progress</p>
+            </div>
+
+            <div class="card">
+                <h2>{{ stats.resolved or 0 }}</h2>
+                <p>Resolved</p>
+            </div>
+
+            <div class="card">
+                <h2>{{ citizens }}</h2>
+                <p>Registered Citizens</p>
+            </div>
+
+        </section>
+
+<!-- CHARTS SECTION -->
+
+<div class="charts-container">
+
+    <div class="chart-card">
+        <h3>Complaint Status Analysis</h3>
+        <canvas id="statusChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h3>Category-wise Complaints</h3>
+        <canvas id="categoryChart"></canvas>
+    </div>
+
+</div>
+        <!-- COMPLAINT MANAGEMENT -->
+
+        <section class="table-section">
+
+            <h2>All Citizen Complaints</h2>
+
+
+            <!-- SEARCH AND FILTER -->
+
+            <form method="GET"
+                  action="{{ url_for('admin_dashboard') }}"
+                  class="filter-form">
+
+                <!-- SEARCH -->
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search ID, citizen or village..."
+                    value="{{ search }}"
+                >
+
+
+                <!-- CATEGORY FILTER -->
+
+                <select name="category">
+
+                    <option value="">All Categories</option>
+
+                    <option value="Road Problem"
+                        {% if selected_category == 'Road Problem' %}selected{% endif %}>
+                        Road Problem
+                    </option>
+
+                    <option value="Water Supply"
+                        {% if selected_category == 'Water Supply' %}selected{% endif %}>
+                        Water Supply
+                    </option>
+
+                    <option value="Electricity"
+                        {% if selected_category == 'Electricity' %}selected{% endif %}>
+                        Electricity
+                    </option>
+
+                    <option value="Drainage"
+                        {% if selected_category == 'Drainage' %}selected{% endif %}>
+                        Drainage
+                    </option>
+
+                    <option value="Sanitation"
+                        {% if selected_category == 'Sanitation' %}selected{% endif %}>
+                        Sanitation
+                    </option>
+
+                    <option value="Street Light"
+                        {% if selected_category == 'Street Light' %}selected{% endif %}>
+                        Street Light
+                    </option>
+
+                    <option value="Other"
+                        {% if selected_category == 'Other' %}selected{% endif %}>
+                        Other
+                    </option>
+
+                </select>
+
+
+                <!-- STATUS FILTER -->
+
+                <select name="status">
+
+                    <option value="">All Status</option>
+
+                    <option value="Pending"
+                        {% if selected_status == 'Pending' %}selected{% endif %}>
+                        Pending
+                    </option>
+
+                    <option value="In Progress"
+                        {% if selected_status == 'In Progress' %}selected{% endif %}>
+                        In Progress
+                    </option>
+
+                    <option value="Resolved"
+                        {% if selected_status == 'Resolved' %}selected{% endif %}>
+                        Resolved
+                    </option>
+
+                </select>
+
+
+                <!-- AI PRIORITY FILTER -->
+
+                <select name="priority">
+
+                    <option value="">All Priorities</option>
+
+                    <option value="High"
+                        {% if selected_priority == 'High' %}selected{% endif %}>
+                        High Priority
+                    </option>
+
+                    <option value="Medium"
+                        {% if selected_priority == 'Medium' %}selected{% endif %}>
+                        Medium Priority
+                    </option>
+
+                    <option value="Low"
+                        {% if selected_priority == 'Low' %}selected{% endif %}>
+                        Low Priority
+                    </option>
+
+                </select>
+<!-- FROM DATE FILTER -->
+
+<input
+    type="date"
+    name="from_date"
+    value="{{ from_date }}"
+    title="From Date"
+>
+
+
+<!-- TO DATE FILTER -->
+
+<input
+    type="date"
+    name="to_date"
+    value="{{ to_date }}"
+    title="To Date"
+>
+
+                <!-- SEARCH BUTTON -->
+
+                <button type="submit" class="filter-btn">
+                    Search
+                </button>
+
+
+                <!-- RESET BUTTON -->
+
+                <a href="{{ url_for('admin_dashboard') }}"
+                   class="reset-btn">
+                    Reset
+                </a>
+
+            </form>
+
+
+            <p class="result-info">
+                Showing {{ complaints|length }} complaint(s).
+            </p>
+
+
+            <!-- COMPLAINT TABLE -->
+
+            <div class="table-responsive">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Complaint ID</th>
+                            <th>Citizen Name</th>
+                            <th>Mobile</th>
+                            <th>Category</th>
+                            <th>AI Priority</th>
+                            <th>Subject</th>
+                            <th>Village</th>
+                            <th>Status</th>
+                            <th>Details</th>
+                            <th>Update</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for item in complaints %}
+
+                        <tr>
+
+                            <td>{{ item.complaint_id }}</td>
+
+                            <td>{{ item.citizen_name }}</td>
+
+                            <td>{{ item.citizen_mobile }}</td>
+
+                            <td>{{ item.category }}</td>
+
+
+                            <!-- AI PRIORITY BADGE -->
+
+                            <td>
+
+                                {% if item.priority == 'High' %}
+
+                                    <span class="priority-badge priority-high">
+                                        🔴 High
+                                    </span>
+
+                                {% elif item.priority == 'Medium' %}
+
+                                    <span class="priority-badge priority-medium">
+                                        🟠 Medium
+                                    </span>
+
+                                {% elif item.priority == 'Low' %}
+
+                                    <span class="priority-badge priority-low">
+                                        🟢 Low
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="priority-badge priority-na">
+                                        Not Assigned
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <td>{{ item.subject }}</td>
+
+                            <td>{{ item.village }}</td>
+
+                            <td>{{ item.status }}</td>
+
+
+                            <!-- VIEW DETAILS -->
+
+                            <td>
+
+                                <a href="{{ url_for('view_complaint', complaint_id=item.id) }}"
+                                   class="view-btn">
+
+                                    View Details
+
+                                </a>
+                                <br><br>
+
+                                  <a href="{{ url_for('download_complaint_report', complaint_id=item.id) }}"
+                                     class="view-btn"
+                                      target="_blank">
+                                      Download PDF
+                                  </a>
+
+                            </td>
+
+
+                            <!-- UPDATE STATUS AND REMARKS -->
+
+                            <td>
+
+                                <form method="POST"
+                                      action="{{ url_for('update_complaint_status', complaint_id=item.id) }}">
+
+                                    <select name="status" required>
+
+                                        <option value="Pending"
+                                            {% if item.status == 'Pending' %}selected{% endif %}>
+                                            Pending
+                                        </option>
+
+                                        <option value="In Progress"
+                                            {% if item.status == 'In Progress' %}selected{% endif %}>
+                                            In Progress
+                                        </option>
+
+                                        <option value="Resolved"
+                                            {% if item.status == 'Resolved' %}selected{% endif %}>
+                                            Resolved
+                                        </option>
+
+                                    </select>
+
+                                    <br><br>
+
+                                    <textarea
+                                        name="admin_remarks"
+                                        placeholder="Write admin remarks..."
+                                        rows="3"
+                                        style="width:180px; padding:8px; border:1px solid #ccc; border-radius:5px;"
+                                    >{{ item.admin_remarks or '' }}</textarea>
+
+                                    <br>
+
+                                    <button type="submit" class="update-btn">
+                                        Update
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+
+                            <td colspan="10" class="empty-message">
+                                No complaints found.
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+   
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        © 2026 GramVikas | Admin Management System
+
+    </footer>
+<!-- CHART DATA FROM FLASK -->
+<script>
+    window.statusStats = {{ status_stats | tojson }};
+    window.categoryStats = {{ category_stats | tojson }};
+</script>
+
+<!-- MAIN JAVASCRIPT -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Notice | GramVikas</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fa;
+            color: #263b35;
+        }
+
+        .header {
+            background: #07385e;
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header a {
+            color: white;
+            text-decoration: none;
+            background: #ffffff25;
+            padding: 10px 15px;
+            border-radius: 6px;
+        }
+
+        .container {
+            max-width: 850px;
+            width: 92%;
+            margin: 40px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0,0,0,.06);
+        }
+
+        h1 {
+            color: #07385e;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #687780;
+            margin-bottom: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d5dfe7;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkbox-group input {
+            width: auto;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .save-btn {
+            background: #087b65;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .cancel-btn {
+            background: #e8edf2;
+            color: #333;
+            text-decoration: none;
+            padding: 13px 22px;
+            border-radius: 6px;
+        }
+
+        .message {
+            padding: 12px;
+            background: #e0f5e9;
+            color: #087b50;
+            border-radius: 6px;
+            margin-bottom: 18px;
+        }
+
+        @media(max-width: 650px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .header {
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+
+        <h2>🌿 GramVikas Admin</h2>
+
+        <a href="{{ url_for('admin_notices') }}">
+            ← Back to Notices
+        </a>
+
+    </div>
+
+
+    <div class="container">
+
+        <div class="card">
+
+            <h1>✏️ Edit Notice</h1>
+
+            <p class="subtitle">
+                Update notice information and publication status.
+            </p>
+
+
+            {% with messages = get_flashed_messages() %}
+
+                {% for message in messages %}
+
+                    <div class="message">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endwith %}
+
+
+            <form method="POST">
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+
+                        <label>Notice Title *</label>
+
+                        <input type="text"
+                               name="title"
+                               value="{{ notice.title }}"
+                               maxlength="255"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Category *</label>
+
+                        <select name="category" required>
+
+                            {% for category in [
+                                'Government Scheme',
+                                'Public Notice',
+                                'Government Announcement',
+                                'Village Development',
+                                'Important Update'
+                            ] %}
+
+                                <option value="{{ category }}"
+                                    {% if notice.category == category %}selected{% endif %}>
+                                    {{ category }}
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Notice Type *</label>
+
+                        <select name="notice_type" required>
+
+                            <option value="Normal"
+                                {% if notice.notice_type == 'Normal' %}selected{% endif %}>
+                                Normal Notice
+                            </option>
+
+                            <option value="New Scheme"
+                                {% if notice.notice_type == 'New Scheme' %}selected{% endif %}>
+                                New Government Scheme
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label>Description *</label>
+
+                        <textarea name="description" required>{{ notice.description }}</textarea>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Scheme Name</label>
+
+                        <input type="text"
+                               name="scheme_name"
+                               value="{{ notice.scheme_name or '' }}">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Official Government Link</label>
+
+                        <input type="url"
+                               name="official_link"
+                               value="{{ notice.official_link or '' }}">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Notice Date *</label>
+
+                        <input type="date"
+                               name="notice_date"
+                               value="{{ notice.notice_date.strftime('%Y-%m-%d') }}"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Publication Status *</label>
+
+                        <select name="status" required>
+
+                            <option value="Draft"
+                                {% if notice.status == 'Draft' %}selected{% endif %}>
+                                Draft
+                            </option>
+
+                            <option value="Published"
+                                {% if notice.status == 'Published' %}selected{% endif %}>
+                                Published
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <div class="checkbox-group">
+
+                            <input type="checkbox"
+                                   name="is_important"
+                                   value="1"
+                                   id="important"
+                                   {% if notice.is_important %}checked{% endif %}>
+
+                            <label for="important">
+                                Mark as Important ⭐
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="buttons">
+
+                    <button type="submit" class="save-btn">
+                        Update Notice
+                    </button>
+
+                    <a href="{{ url_for('admin_notices') }}"
+                       class="cancel-btn">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
