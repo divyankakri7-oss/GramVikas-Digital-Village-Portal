@@ -144,7 +144,7 @@ a {
         rgba(0, 35, 25, 0.40),
         rgba(0, 35, 25, 0.40)
     ),
-    url("/static/image/village-hero.png")
+    url("/static/image/village-hero.jpeg")
     center/cover no-repeat;
 
     display: flex;
