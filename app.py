@@ -155,6 +155,80 @@ def home():
 
 
 # ==================================
+
+
+# ==================================
+# WEBSITE FEEDBACK EMAIL
+# ==================================
+
+@app.route("/feedback", methods=["POST"])
+def submit_feedback():
+
+    name = request.form.get("name", "").strip()
+    email = request.form.get("email", "").strip()
+    subject = request.form.get("subject", "").strip()
+    feedback = request.form.get("message", "").strip()
+
+    if not all([name, email, subject, feedback]):
+        return redirect("/?feedback=error#contact")
+
+    if (
+        len(name) > 100
+        or len(email) > 254
+        or len(feedback) > 5000
+        or any(char in name + email + subject for char in "\r\n")
+        or "@" not in email
+        or subject not in [
+            "General Information",
+            "Government Schemes",
+            "Village Development",
+            "Technical Support",
+            "Suggestion"
+        ]
+    ):
+        return redirect("/?feedback=error#contact")
+
+    try:
+
+        message = EmailMessage()
+
+        message["Subject"] = f"GramVikas Feedback: {subject}"
+        message["From"] = app.config["MAIL_USERNAME"]
+        message["To"] = "gramvikas438@gmail.com"
+        message["Reply-To"] = email
+
+        message.set_content(f"""
+New Feedback Received - GramVikas
+
+Name: {name}
+Email: {email}
+Subject: {subject}
+
+Message:
+{feedback}
+""")
+
+        with smtplib.SMTP("smtp.gmail.com", 587, timeout=30) as smtp:
+
+            smtp.ehlo()
+            smtp.starttls()
+            smtp.ehlo()
+
+            smtp.login(
+                app.config["MAIL_USERNAME"],
+                app.config["MAIL_PASSWORD"]
+            )
+
+            smtp.send_message(message)
+
+        return redirect("/?feedback=success#contact")
+
+    except Exception as error:
+
+        print("FEEDBACK EMAIL ERROR:", repr(error))
+
+        return redirect("/?feedback=error#contact")
+
 # REGISTER
 # ==================================
 
@@ -708,6 +782,9 @@ def admin_login():
 
     return render_template("admin_login.html")
 
+
+
+# ==================================
 
 
 # ==================================

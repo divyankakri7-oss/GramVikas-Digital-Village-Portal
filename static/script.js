@@ -255,3 +255,33 @@ document.addEventListener("DOMContentLoaded", function () {
     changeLanguage(currentLanguage);
 
 });
+/* ==================================
+   WEBSITE FEEDBACK STATUS
+================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const params = new URLSearchParams(window.location.search);
+    const status = params.get("feedback");
+    const message = document.getElementById("feedbackMessage");
+
+    if (!message || !status) return;
+
+    if (status === "success") {
+        message.textContent =
+            "Thank you! Your feedback has been sent successfully.";
+        message.style.color = "green";
+    }
+    else if (status === "error") {
+        message.textContent =
+            "Sorry! Feedback could not be sent. Please try again.";
+        message.style.color = "red";
+    }
+
+    window.history.replaceState(
+        {},
+        document.title,
+        window.location.pathname + window.location.hash
+    );
+
+});

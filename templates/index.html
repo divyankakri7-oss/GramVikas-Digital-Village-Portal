@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -1665,7 +1665,7 @@
                         Email
                     </h4>
 
-                    <p>gramvikas.support@gmail.com</p>
+                    <p>gramvikas438@gmail.com</p>
 
                 </div>
 
@@ -1717,7 +1717,7 @@
             </h3>
 
 
-            <form id="feedbackForm">
+            <form id="feedbackForm" method="POST" action="/feedback">
 
 
                 <!-- FULL NAME -->
@@ -1732,6 +1732,8 @@
 
                     <input
                         type="text"
+                        name="name"
+                        maxlength="100"
                         placeholder="Enter your name"
                         data-en-placeholder="Enter your name"
                         data-hi-placeholder="अपना नाम दर्ज करें"
@@ -1752,6 +1754,8 @@
 
                     <input
                         type="email"
+                        name="email"
+                        maxlength="254"
                         placeholder="Enter your email"
                         data-en-placeholder="Enter your email"
                         data-hi-placeholder="अपना ईमेल दर्ज करें"
@@ -1770,7 +1774,7 @@
                         Subject
                     </label>
 
-                    <select required>
+                    <select name="subject" required>
 
                         <option value=""
                                 data-en="Select Subject"
@@ -1778,31 +1782,31 @@
                             Select Subject
                         </option>
 
-                        <option
+                        <option value="General Information"
                             data-en="General Information"
                             data-hi="सामान्य जानकारी">
                             General Information
                         </option>
 
-                        <option
+                        <option value="Government Schemes"
                             data-en="Government Schemes"
                             data-hi="सरकारी योजनाएँ">
                             Government Schemes
                         </option>
 
-                        <option
+                        <option value="Village Development"
                             data-en="Village Development"
                             data-hi="ग्राम विकास">
                             Village Development
                         </option>
 
-                        <option
+                        <option value="Technical Support"
                             data-en="Technical Support"
                             data-hi="तकनीकी सहायता">
                             Technical Support
                         </option>
 
-                        <option
+                        <option value="Suggestion"
                             data-en="Suggestion"
                             data-hi="सुझाव">
                             Suggestion
@@ -1824,7 +1828,9 @@
                     </label>
 
                     <textarea
-                        rows="5"
+                        name="message"
+                          maxlength="5000"
+                          rows="5"
                         placeholder="Write your message..."
                         data-en-placeholder="Write your message..."
                         data-hi-placeholder="अपना संदेश लिखें..."
